@@ -18,6 +18,11 @@ include("generator.jl")
 include("operator.jl")
 include("ordering.jl")
 include("show.jl")
+include("charge.jl")
+include("wick.jl")
+include("transform.jl")
+include("sites.jl")
+include("translation.jl")
 include("lower.jl")
 
 end # module

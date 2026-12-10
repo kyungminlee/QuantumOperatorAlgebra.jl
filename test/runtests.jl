@@ -163,8 +163,11 @@ end
 
 end
 
+include("test_extras.jl")
+
 if Base.find_package("QuantumHamiltonianParticle") !== nothing
     include("test_particle_lowering.jl")
+    include("test_sectors.jl")
 end
 
 if Base.find_package("HartreeFockBogoliubov") !== nothing

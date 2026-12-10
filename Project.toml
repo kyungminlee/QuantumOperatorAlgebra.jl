@@ -1,23 +1,26 @@
 name = "QuantumOperatorAlgebra"
 uuid = "7ebebaeb-60b6-4cd3-ab7a-8a5a5448160a"
 authors = ["Kyungmin Lee <kyungmin.lee.42@gmail.com>"]
-version = "0.1.0"
+version = "0.2.0"
 
 [deps]
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
 
 [weakdeps]
 HartreeFockBogoliubov = "804d6816-852b-11e8-156d-fdb6b2597e74"
+QuantumHamiltonian = "ca2024c7-d5ca-47dc-aafc-db87cbdab76e"
 QuantumHamiltonianParticle = "e0af54e9-8e56-4866-a784-1fe532970838"
 
 [extensions]
 QuantumOperatorAlgebraHFBExt = "HartreeFockBogoliubov"
 QuantumOperatorAlgebraParticleExt = "QuantumHamiltonianParticle"
+QuantumOperatorAlgebraQuantumHamiltonianExt = "QuantumHamiltonian"
 
 [compat]
-HartreeFockBogoliubov = "0.6.6"
-QuantumHamiltonian = "0.18"
-QuantumHamiltonianParticle = "0.1.10"
+HartreeFockBogoliubov = "0.6.7"
+QuantumHamiltonian = "0.18.6"
+QuantumHamiltonianParticle = "0.1.11"
 julia = "1.10"
 LinearAlgebra = "1"
 Random = "1"
@@ -29,8 +32,7 @@ HartreeFockBogoliubov = "804d6816-852b-11e8-156d-fdb6b2597e74"
 QuantumHamiltonian = "ca2024c7-d5ca-47dc-aafc-db87cbdab76e"
 QuantumHamiltonianParticle = "e0af54e9-8e56-4866-a784-1fe532970838"
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
-SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
-test = ["Test", "SparseArrays", "Random", "QuantumHamiltonian", "QuantumHamiltonianParticle", "HartreeFockBogoliubov"]
+test = ["Test", "Random", "QuantumHamiltonian", "QuantumHamiltonianParticle", "HartreeFockBogoliubov"]

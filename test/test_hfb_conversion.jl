@@ -112,13 +112,54 @@ meanfieldkey(t) = (t.amplitude, t.target, t.source, t isa HFB.HoppingMeanField ?
         @test termset(h4) == Set(Any[(:hd, 2.0, 1, [0]), (:ho, 1.0, 1, 2, [1])])
     end
 
+    @testset "mixed label forms" begin
+        uc = make_unitcell(1.0; OrbitalType=String)
+        addorbital!(uc, "A", FractCoord([0], [0.0]))
+        c = fermion(:c)
+        nA(x) = c(x)' * c(x)
+        mixed = nA("A") * nA(("A", (1,))) + c("A")' * c(("A", (1,))) + c(("A", (1,)))' * c("A")
+        full = map_labels((s, l) -> l isa String ? (l, (0,)) : l, mixed)
+        @test termset(Spec.FullHamiltonian(mixed, uc)) == termset(Spec.FullHamiltonian(full, uc))
+        @test length(termset(Spec.FullHamiltonian(mixed, uc))) == 2
+        back = QuantumOperatorAlgebra.Operator(Spec.FullHamiltonian(mixed, uc))
+        @test isequivalent(back, full)
+    end
+
+    @testset "pairing" begin
+        uc = make_unitcell(1.0; OrbitalType=Symbol)
+        addorbital!(uc, :A, FractCoord([0], [0.0]))
+        addorbital!(uc, :B, FractCoord([0], [0.0]))
+        c = fermion(:c)
+        at(x, R) = c((x, (R,)))
+        Δ = 0.3 + 0.2im
+        x = Δ * at(:A, 0)' * at(:B, 1)'
+        op = x + x' + 0.5 * (at(:A, 0)' * at(:A, 0))
+        ham = Spec.FullHamiltonian(op, uc)
+        @test length(ham.pairings) == 1 && length(ham.hoppings_diagonal) == 1
+        p = ham.pairings[1]
+        @test (p.i, p.j, p.Rj - p.Ri) == (1, 2, [1]) && p.amplitude ≈ Δ
+        @test isequivalent(QuantumOperatorAlgebra.Operator(ham), op)
+        # written in the other order: c†(B) c†(A) = -c†(A) c†(B)
+        y = Δ * at(:B, 1)' * at(:A, 0)'
+        ham2 = Spec.FullHamiltonian(y + y', uc)
+        @test ham2.pairings[1].amplitude ≈ -Δ
+        @test isequivalent(QuantumOperatorAlgebra.Operator(ham2), y + y')
+        # same-orbital pairing across cells
+        z = Δ * at(:A, 0)' * at(:A, 1)'
+        ham3 = Spec.FullHamiltonian(z + z', uc)
+        @test isequivalent(QuantumOperatorAlgebra.Operator(ham3), z + z')
+    end
+
     @testset "errors" begin
         uc = make_unitcell(1.0; OrbitalType=Symbol)
         addorbital!(uc, :A, FractCoord([0], [0.0]))
         addorbital!(uc, :B, FractCoord([0], [0.0]))
         c = fermion(:c); b = boson(:b); S = spin(:S)
         @test_throws ArgumentError Spec.FullHamiltonian(c(:A)' * c(:B), uc)                  # not Hermitian
-        @test_throws ArgumentError Spec.FullHamiltonian(c(:A)' * c(:B)' + c(:B) * c(:A), uc) # pairing
+        @test_throws ArgumentError Spec.FullHamiltonian(c(:A)' * c(:B)', uc)                 # pairing, not Hermitian
+        let q = c(:A)' * c((:A, (1,)))' * c(:B)' * c(:B)   # quartic, not number conserving
+            @test_throws ArgumentError Spec.FullHamiltonian(q + q', uc)
+        end
         @test_throws ArgumentError Spec.FullHamiltonian(c(:A) * c(:A)', uc)                  # constant
         @test_throws ArgumentError Spec.FullHamiltonian(c(:Z)' * c(:Z), uc)                  # unknown orbital
         @test_throws ArgumentError Spec.FullHamiltonian(c((:A, (0, 0)))' * c((:A, (0, 0))), uc)

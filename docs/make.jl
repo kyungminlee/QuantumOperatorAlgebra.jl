@@ -2,7 +2,9 @@ using Documenter, QuantumOperatorAlgebra
 
 makedocs(;
     modules=[QuantumOperatorAlgebra],
-    format=Documenter.HTML(),
+    doctest=true,
+    checkdocs=:all,
+    format=Documenter.HTML(prettyurls=!("local" in ARGS)),
     pages=[
         "Home" => "index.md",
     ],
@@ -12,7 +14,7 @@ makedocs(;
 
 if !("local" in ARGS)
     deploydocs(;
-        repo="github.com/kyungminlee/QuantumOperatorAlgebra.jl",
+        repo="github.com/kyungminlee/QuantumOperatorAlgebra.jl.git",
         devbranch="main",
     )
 end

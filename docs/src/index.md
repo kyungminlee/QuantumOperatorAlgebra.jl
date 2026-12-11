@@ -31,6 +31,7 @@ annihilation
 occupation
 spinop
 terms
+QuantumOperatorAlgebra.TermsView
 sortedterms
 labels
 degree
@@ -47,6 +48,8 @@ nested_commutator
 map_labels
 substitute
 prune
+Base.real(::Operator)
+Base.filter(::Any, ::Operator)
 ```
 
 ## Ordering
@@ -55,6 +58,7 @@ prune
 normal_order
 isnormalordered
 isequivalent
+QuantumOperatorAlgebra.ishermitian(::Operator)
 ```
 
 ## Charges

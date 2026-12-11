@@ -70,7 +70,7 @@ between the N and N+1 particle sectors for a spectral function, `S⁺`
 between Sᶻ sectors. `op` is a bit-level operator or a symbolic
 [`Operator`](@ref) (lowered with `kwargs`). Components leaving the row
 basis are dropped; use [`charge`](@ref) and [`split_charge`](@ref) to pick
-the right target sector. Provided by the `QuantumHamiltonianParticle`
+the right target sector. Provided by the `QuantumHamiltonian`
 extension.
 """
 function sector_matrix end
@@ -82,7 +82,7 @@ Basis states (bit strings, sorted) on which every operator `Gᵢ` is diagonal
 with value `gᵢ`, for local constraints such as one parton per site,
 `n(i) => 1`, or a Gauss law. The `Gᵢ` are symbolic operators, lowered with
 `kwargs`; each must be diagonal in the occupation basis. Pass the result to
-`represent(space, basis)`. Provided by the `QuantumHamiltonianParticle`
+`represent(space, basis)`. Provided by the `QuantumHamiltonian`
 extension.
 """
 function constrained_basis end

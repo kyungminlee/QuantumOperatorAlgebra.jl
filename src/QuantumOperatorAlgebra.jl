@@ -1,7 +1,7 @@
 """
     QuantumOperatorAlgebra
 
-Symbolic algebra of fermion, boson, and spin operators.
+Symbolic algebra of fermion, boson, spin, and Majorana operators.
 
 Operators here are sums of products of generators attached to labelled modes.
 Nothing in this package knows about a Hilbert space, a basis, a site ordering,

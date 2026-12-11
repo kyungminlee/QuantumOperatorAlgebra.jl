@@ -3,7 +3,7 @@ module QuantumOperatorAlgebraQuantumHamiltonianExt
 using QuantumOperatorAlgebra
 using QuantumOperatorAlgebra: Generator, Species, Operator
 using QuantumOperatorAlgebra: LOWERING, ZCOMPONENT, RAISING
-using SparseArrays: sparse, SparseMatrixCSC
+using SparseArrays: SparseMatrixCSC
 import QuantumHamiltonian as QH
 using QuantumHamiltonian: HilbertSpace, AbstractHilbertSpace, AbstractHilbertSpaceRepresentation
 using QuantumHamiltonian: AbstractOperator, PureOperator, SumOperator, NullOperator, pure_operator

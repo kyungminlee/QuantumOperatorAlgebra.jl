@@ -8,10 +8,11 @@ makedocs(;
     ],
     sitename="QuantumOperatorAlgebra.jl",
     authors="Kyungmin Lee",
-    warnonly=[:missing_docs],
 )
 
-deploydocs(;
-    repo="github.com/kyungminlee/QuantumOperatorAlgebra.jl",
-    devbranch="main",
-)
+if !("local" in ARGS)
+    deploydocs(;
+        repo="github.com/kyungminlee/QuantumOperatorAlgebra.jl",
+        devbranch="main",
+    )
+end

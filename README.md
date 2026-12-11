@@ -4,6 +4,17 @@ Symbolic algebra of fermion, boson, spin, and Majorana operators, written the
 way one writes them on paper. No Hilbert space, basis, or bit layout is
 involved until an operator is explicitly lowered to one.
 
+## Installation
+
+The package is registered in [KyungminLeeRegistry](https://github.com/kyungminlee/KyungminLeeRegistry.jl).
+
+```julia-repl
+pkg> registry add https://github.com/kyungminlee/KyungminLeeRegistry.jl.git
+pkg> add QuantumOperatorAlgebra
+```
+
+## Usage
+
 ```julia
 using QuantumOperatorAlgebra
 
@@ -15,7 +26,7 @@ hop  = c(1)' * c(2) + c(2)' * c(1)          # labels can be any value
 heis = sum(S(1, a) * S(2, a) for a in (:x, :y, :z))
 
 normal_order(c(1) * c(1)')                  # 1 - c†(1) c(1)
-normal_order(commutator(S(1, :x), S(1, :y)))  # i Sᶻ(1)
+normal_order(commutator(S(1, :x), S(1, :y)))  # (0//1 + 1//1*im) Sᶻ(1), i.e. i Sᶻ(1)
 isequivalent(heis, heis')                   # true
 ```
 
@@ -93,7 +104,7 @@ assumes an infinite lattice.
 n(i) = c(i)' * c(i)
 state = GaussianState(; rho=(a, b) -> a == b ? 0.5 : 0.0)
 expectation(n(1) * n(2), state)             # 0.25
-meanfield(n(1) * n(2), state)               # -0.25 + 0.5 n(1) + 0.5 n(2)
+meanfield(n(1) * n(2), state)               # -0.25 + 0.5 c†(1) c(1) + 0.5 c†(2) c(2)
 vacuum_expectation(c(1) * c(1)')            # 1
 ```
 
@@ -135,8 +146,9 @@ lower(heis, spin_hilbert_space)                     # spin operators only
 ```
 
 - `site(species, label)` gives the site; `mode(species, label)` gives
-  `(species_name, site)` when the label carries the flavour. `ModeBinding(hs;
-  site, mode)` packages a space with its placement.
+  `(species_name, site)` when the label carries the flavour; give one or the
+  other, not both. `ModeBinding(hs; site)` or `ModeBinding(hs; mode)` packages
+  a space with its placement.
 - `fermion_sign=:global` (default) makes fermions of different species
   anticommute, as in the algebra. `:species` is the convention in which they
   commute; it gives the same matrix for operators that conserve the parity of
@@ -166,7 +178,7 @@ stays symbolic: `H` is one unit cell's worth of terms with labels
 afterwards by that package.
 
 ```julia
-using HartreeFockBogoliubov
+using HartreeFockBogoliubov: Spec
 full_hamiltonian = Spec.FullHamiltonian(H, unitcell)
 Operator(full_hamiltonian)   # and back
 ```

@@ -2,7 +2,7 @@ using Test
 using LinearAlgebra
 using QuantumOperatorAlgebra
 import HartreeFockBogoliubov as HFBPkg
-using HartreeFockBogoliubov: make_unitcell, addorbital!, FractCoord
+using HartreeFockBogoliubov: makeunitcell, addorbital!, FractCoord
 using HartreeFockBogoliubov: Spec, HFB
 
 const QOA_ = QuantumOperatorAlgebra
@@ -22,7 +22,7 @@ meanfieldkey(t) = (t.amplitude, t.target, t.source, t isa HFB.HoppingMeanField ?
 
 @testset "HartreeFockBogoliubov conversion" begin
     @testset "extended Hubbard model, square lattice" begin
-        uc = make_unitcell([1.0 0.0; 0.0 1.0]; OrbitalType=Symbol)
+        uc = makeunitcell([1.0 0.0; 0.0 1.0]; OrbitalType=Symbol)
         addorbital!(uc, :UP, FractCoord([0, 0], [0.0, 0.0]))
         addorbital!(uc, :DN, FractCoord([0, 0], [0.0, 0.0]))
         (μ, t, U, V) = (0.3, 1.0, -4.0, 0.7)
@@ -75,7 +75,7 @@ meanfieldkey(t) = (t.amplitude, t.target, t.source, t isa HFB.HoppingMeanField ?
     end
 
     @testset "off-diagonal interactions and signs" begin
-        uc = make_unitcell(1.0; OrbitalType=String)
+        uc = makeunitcell(1.0; OrbitalType=String)
         for name in ["a", "b", "c", "d"]
             addorbital!(uc, name, FractCoord([0], [0.0]))
         end
@@ -113,7 +113,7 @@ meanfieldkey(t) = (t.amplitude, t.target, t.source, t isa HFB.HoppingMeanField ?
     end
 
     @testset "mixed label forms" begin
-        uc = make_unitcell(1.0; OrbitalType=String)
+        uc = makeunitcell(1.0; OrbitalType=String)
         addorbital!(uc, "A", FractCoord([0], [0.0]))
         c = fermion(:c)
         nA(x) = c(x)' * c(x)
@@ -126,7 +126,7 @@ meanfieldkey(t) = (t.amplitude, t.target, t.source, t isa HFB.HoppingMeanField ?
     end
 
     @testset "pairing" begin
-        uc = make_unitcell(1.0; OrbitalType=Symbol)
+        uc = makeunitcell(1.0; OrbitalType=Symbol)
         addorbital!(uc, :A, FractCoord([0], [0.0]))
         addorbital!(uc, :B, FractCoord([0], [0.0]))
         c = fermion(:c)
@@ -151,7 +151,7 @@ meanfieldkey(t) = (t.amplitude, t.target, t.source, t isa HFB.HoppingMeanField ?
     end
 
     @testset "errors" begin
-        uc = make_unitcell(1.0; OrbitalType=Symbol)
+        uc = makeunitcell(1.0; OrbitalType=Symbol)
         addorbital!(uc, :A, FractCoord([0], [0.0]))
         addorbital!(uc, :B, FractCoord([0], [0.0]))
         c = fermion(:c); b = boson(:b); S = spin(:S)

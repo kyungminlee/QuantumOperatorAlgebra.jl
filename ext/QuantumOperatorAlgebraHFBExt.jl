@@ -5,7 +5,7 @@ using QuantumOperatorAlgebra: Generator, Species, Operator
 using QuantumOperatorAlgebra: CREATION, ANNIHILATION
 import HartreeFockBogoliubov as HFBPkg
 using HartreeFockBogoliubov: UnitCell, hasorbital, getorbitalindex, getorbitalname
-using HartreeFockBogoliubov: numorbital, dimension
+using HartreeFockBogoliubov: numorbitals, dimension
 using HartreeFockBogoliubov.Spec: FullHamiltonian
 using HartreeFockBogoliubov.Spec: HoppingDiagonal, HoppingOffdiagonal
 using HartreeFockBogoliubov.Spec: InteractionDiagonal, InteractionOffdiagonal
@@ -42,7 +42,7 @@ function _locate(g::Generator, uc::UnitCell{O}, orbital) where {O}
     (name, R) = orbital(g.species, g.label)
     if name isa Integer && !(name isa O)
         i = Int(name)
-        1 <= i <= numorbital(uc) || throw(ArgumentError("orbital index $i not in the unit cell"))
+        1 <= i <= numorbitals(uc) || throw(ArgumentError("orbital index $i not in the unit cell"))
     else
         hasorbital(uc, name) || throw(ArgumentError("orbital $(repr(name)) not in the unit cell"))
         i = getorbitalindex(uc, name)

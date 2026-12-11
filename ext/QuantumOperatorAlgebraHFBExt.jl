@@ -18,7 +18,7 @@ _iscell(R, D::Integer) = (R isa Union{Tuple, AbstractVector}) && length(R) == D 
 
 # Default reading of a label: an orbital name of the unit cell (home cell), or
 # a pair `(name, R)` with `R` the integer unit-cell coordinates.
-function _default_orbital(uc::UnitCell{O}) where {O}
+function _default_orbital(uc::UnitCell{<:Any, O}) where {O}
     D = dimension(uc)
     return function (s::Species, label)
         if label isa O && hasorbital(uc, label)
@@ -34,7 +34,7 @@ function _default_orbital(uc::UnitCell{O}) where {O}
     end
 end
 
-function _locate(g::Generator, uc::UnitCell{O}, orbital) where {O}
+function _locate(g::Generator, uc::UnitCell{<:Any, O}, orbital) where {O}
     QOA.isfermion(g.species) || throw(ArgumentError(
         "species $(g.species.name) is not a fermion; " *
         "a FullHamiltonian holds fermions only"
@@ -93,7 +93,7 @@ representation: the mean-field decoupling happens afterwards, in
 """
 function HFBPkg.Spec.FullHamiltonian(
     op::Operator{L, S},
-    uc::UnitCell{O};
+    uc::UnitCell{<:Any, O};
     orbital=_default_orbital(uc),
     atol::Real=0,
 ) where {L, S, O}

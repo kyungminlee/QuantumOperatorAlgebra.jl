@@ -1,5 +1,7 @@
 [deps]
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 QuantumOperatorAlgebra = "7ebebaeb-60b6-4cd3-ab7a-8a5a5448160a"
+
 [compat]
 Documenter = "1"
+QuantumOperatorAlgebra = "0.3"
